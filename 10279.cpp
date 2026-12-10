@@ -26,7 +26,7 @@ int main() {
     unsigned int test_case_count;
     std::cin >> test_case_count;
     unsigned int n;
-    std::array<std::bitset<n_max>, n_max> field, touched;
+    std::array<std::bitset<n_max>, n_max> mined, touched;
     bool mine_touched;
     unsigned int adj_mine_count;
     while (test_case_count > 0) {
@@ -34,7 +34,7 @@ int main() {
         for (unsigned int i = 0; i < n; ++i) {
             for (unsigned int j = 0; j < n; ++j) {
                 if (std::cin.get() == '*') {
-                    field[i][j] = true;
+                    mined[i][j] = true;
                 }
             }
             std::cin.get();
@@ -44,7 +44,7 @@ int main() {
             for (unsigned int j = 0; j < n; ++j) {
                 if (std::cin.get() == 'x') {
                     touched[i][j] = true;
-                    if (field[i][j]) {
+                    if (mined[i][j]) {
                         mine_touched = true;
                     }
                 }
@@ -53,7 +53,7 @@ int main() {
         }
         for (unsigned int i = 0; i < n; ++i) {
             for (unsigned int j = 0; j < n; ++j) {
-                if (field[i][j] && mine_touched) {
+                if (mined[i][j] && mine_touched) {
                     std::cout << '*';
                     continue;
                 } else if (!touched[i][j]) {
@@ -65,7 +65,7 @@ int main() {
                     if (
                         i + direction.di < n &&
                         j + direction.dj < n &&
-                        field[i + direction.di][j + direction.dj]
+                        mined[i + direction.di][j + direction.dj]
                     ) {
                         ++adj_mine_count;
                     }
@@ -77,7 +77,7 @@ int main() {
         if (--test_case_count > 0) {
             std::cout << '\n';
         }
-        field.fill({});
+        mined.fill({});
         touched.fill({});
     }
     return 0;
