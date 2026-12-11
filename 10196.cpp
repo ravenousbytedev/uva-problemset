@@ -71,7 +71,7 @@ bool solve(
             break;
         }
     }
-    for (unsigned int y = ky; y-- > 0; ) {
+    for (unsigned int y = ky; y-- > 0;) {
         if (board[y][kx] == r || board[y][kx] == q) {
             return true;
         } else if (board[y][kx] != '.') {
@@ -85,7 +85,7 @@ bool solve(
             break;
         }
     }
-    for (unsigned int x = kx; x-- > 0; ) {
+    for (unsigned int x = kx; x-- > 0;) {
         if (board[ky][x] == r || board[ky][x] == q) {
             return true;
         } else if (board[ky][x] != '.') {
