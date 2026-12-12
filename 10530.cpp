@@ -29,11 +29,8 @@ int main() {
                     break;
                 }
             }
-            if (may_be_honest) {
-                std::cout << "Stan may be honest\n";
-            } else {
-                std::cout << "Stan is dishonest\n";
-            }
+            std::cout
+                << (may_be_honest ? "Stan may be honest\n" : "Stan is dishonest\n");
             fails.clear();
             continue;
         }
