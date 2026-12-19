@@ -6,16 +6,16 @@ int main() {
     std::cin.tie(nullptr);
     unsigned int t;
     std::cin >> t;
-    unsigned int n, src_height, dst_height, high_jump_count, low_jump_count;
+    unsigned int n, src_height, dest_height, high_jump_count, low_jump_count;
     for (unsigned int test_case = 1; test_case <= t; ++test_case) {
-        std::cin >> n >> dst_height;
+        std::cin >> n >> dest_height;
         high_jump_count = 0;
         low_jump_count = 0;
         while (--n > 0) {
-            src_height = dst_height;
-            std::cin >> dst_height;
-            if (src_height != dst_height) {
-                ++(src_height < dst_height ? high_jump_count : low_jump_count);
+            src_height = dest_height;
+            std::cin >> dest_height;
+            if (src_height != dest_height) {
+                ++(src_height < dest_height ? high_jump_count : low_jump_count);
             }
         }
         std::cout
