@@ -16,7 +16,7 @@ int main() {
         }
         strokes = 0;
         while (std::cin.get(letter), letter != '\n') {
-            if (!remaining_letters.any() || strokes >= 7) {
+            if (remaining_letters.none() || strokes >= 7) {
                 continue;
             } else if (remaining_letters[letter - 'a']) {
                 remaining_letters[letter - 'a'] = false;
@@ -26,7 +26,7 @@ int main() {
             }
         }
         std::cout << "Round " << round << '\n';
-        if (!remaining_letters.any()) {
+        if (remaining_letters.none()) {
             std::cout << "You win.\n";
         } else if (strokes >= 7) {
             std::cout << "You lose.\n";
