@@ -59,7 +59,6 @@ int main() {
     decks[1].reserve(deck_size);
     decks[2].reserve(deck_size);
     unsigned int winner;
-    std::cout << std::setfill(' ');
     while (std::cin.get() != '#') {
         decks[2].push_back(std::cin.get());
         std::cin.get();
