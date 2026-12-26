@@ -1,4 +1,5 @@
 #include <array>
+#include <cstdint>
 #include <iomanip>
 #include <ios>
 #include <iostream>
@@ -12,7 +13,7 @@ int main() {
     unsigned int t;
     std::cin >> t >> std::ws;
     std::string seq;
-    std::array<unsigned char, display_mem_size> display_mem;
+    std::array<std::uint8_t, display_mem_size> display_mem;
     unsigned int ptr_idx;
     std::cout << std::uppercase << std::setfill('0');
     for (unsigned int test_case = 1; test_case <= t; ++test_case) {
@@ -39,7 +40,7 @@ int main() {
             }
         }
         std::cout << "Case " << std::dec << test_case << ':' << std::hex;
-        for (unsigned char led_val : display_mem) {
+        for (std::uint8_t led_val : display_mem) {
             std::cout << ' ' << std::setw(2) << static_cast<unsigned int>(led_val);
         }
         std::cout << '\n';
