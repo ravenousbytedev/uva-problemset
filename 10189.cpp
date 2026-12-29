@@ -5,11 +5,11 @@
 
 constexpr unsigned int nm_max = 100;
 
-struct Direction {
+struct DirectionDt {
     int di, dj;
 };
 
-constexpr std::array<Direction, 8> directions { {
+constexpr std::array<DirectionDt, 8> direction_dts { {
     { .di = -1, .dj = -1 },
     { .di = -1, .dj =  0 },
     { .di = -1, .dj =  1 },
@@ -47,11 +47,11 @@ int main() {
                     continue;
                 }
                 adj_mine_count = 0;
-                for (const Direction &direction : directions) {
+                for (const DirectionDt &direction_dt : direction_dts) {
                     if (
-                        i + direction.di < n &&
-                        j + direction.dj < m &&
-                        field[i + direction.di][j + direction.dj]
+                        i + direction_dt.di < n &&
+                        j + direction_dt.dj < m &&
+                        field[i + direction_dt.di][j + direction_dt.dj]
                     ) {
                         ++adj_mine_count;
                     }
