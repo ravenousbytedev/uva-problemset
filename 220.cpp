@@ -4,11 +4,11 @@
 #include <ios>
 #include <iostream>
 
-struct Direction {
+struct DirectionDt {
     int di, dj;
 };
 
-constexpr std::array<Direction, 8> directions { {
+constexpr std::array<DirectionDt, 8> direction_dts { {
     { .di =  1, .dj = -1 },
     { .di =  1, .dj =  0 },
     { .di =  1, .dj =  1 },
@@ -35,8 +35,8 @@ std::array<unsigned int, 8> get_bracketed_disk_counts(
         i = x;
         j = y;
         while (true) {
-            i += directions[k].di;
-            j += directions[k].dj;
+            i += direction_dts[k].di;
+            j += direction_dts[k].dj;
             if (i == 0 || i == 9 || j == 0 || j == 9 || board[i][j] == '-') {
                 bracketed_disk_counts[k] = 0;
                 break;
@@ -77,8 +77,8 @@ void move(
         y = j;
         for (unsigned int l = 0; l <= bracketed_disk_counts[k]; ++l) {
             board[x][y] = player;
-            x += directions[k].di;
-            y += directions[k].dj;
+            x += direction_dts[k].di;
+            y += direction_dts[k].dj;
         }
     }
     player = player == 'B' ? 'W' : 'B';
